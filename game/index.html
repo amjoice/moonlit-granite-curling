@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moonlit Granite — Aurora Curling Club</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section id="stage">
+    <canvas id="ice" width="940" height="720" aria-label="Curling sheet, seen from above"></canvas>
+    <div id="overlay"></div>
+  </section>
+  <aside id="panel">
+    <header>
+      <h1>MOONLIT&nbsp;GRANITE</h1>
+      <p class="sub">Aurora Curling Club · 6 ends · 8 stones a side</p>
+    </header>
+
+    <section class="card" id="scorecard">
+      <div class="card-head">
+        <span id="endLabel">End 1 of 6</span>
+        <span id="hammerLabel" class="hammer">HAMMER: EMBER</span>
+      </div>
+      <table id="scores" aria-label="Score by end"></table>
+      <div id="stonesLeft" aria-label="Stones remaining"></div>
+    </section>
+
+    <section class="card" id="turnCard">
+      <div id="turnTitle">Your shot</div>
+      <div id="callRow" role="group" aria-label="Shot call">
+        <button data-call="draw" class="call active">Draw</button>
+        <button data-call="guard" class="call">Guard</button>
+        <button data-call="takeout" class="call">Takeout</button>
+        <button data-call="freeze" class="call">Freeze</button>
+      </div>
+      <div id="spinRow">
+        <span>Turn</span>
+        <button id="spinIn" class="spin">⟲ In-turn (Q)</button>
+        <button id="spinOut" class="spin active">Out-turn (E) ⟳</button>
+      </div>
+      <div id="powerWrap">
+        <div class="meter-label"><span>Weight</span><span id="weightName">—</span></div>
+        <div id="powerMeter"><div id="powerFill"></div><div id="powerGuide"></div></div>
+        <div id="weightTicks"><span>Guard</span><span>Front</span><span>Tee</span><span>Back</span><span>Hack</span></div>
+      </div>
+      <div id="sweepWrap">
+        <div class="meter-label"><span>Sweeping</span><span id="sweepName">brushes ready</span></div>
+        <div id="sweepMeter"><div id="sweepFill"></div></div>
+      </div>
+      <p id="commentary">Welcome to the club. Pick a mode to slide your first stone.</p>
+    </section>
+
+    <section class="card" id="controls">
+      <div class="btn-row">
+        <button id="sweepBtn">🧹 Hold to sweep</button>
+        <button id="houseBtn">House view (H)</button>
+      </div>
+      <div class="btn-row">
+        <button id="muteBtn">Sound: on</button>
+        <button id="helpBtn">How to play</button>
+        <button id="menuBtn">Menu</button>
+      </div>
+      <ul class="keys">
+        <li><b>Mouse</b> aim · <b>hold &amp; release</b> set weight</li>
+        <li><b>Q / E</b> turn (curl) · <b>← →</b> fine aim</li>
+        <li><b>Hold Space / wiggle mouse</b> sweep the stone</li>
+        <li><b>H</b> house view · <b>R</b> replay last shot's track</li>
+      </ul>
+    </section>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
